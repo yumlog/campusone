@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── shadcn/ui core tokens ───────────────────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── CampusOne extended color tokens ────────────────────────────── */
+  /* Text hierarchy */
+  --color-prose: var(--prose);               /* #57534E — secondary text */
+
+  /* Primary interaction states */
+  --color-primary-hover: var(--primary-hover);   /* #57534E */
+  --color-primary-active: var(--primary-active); /* #44403C */
+
+  /* Destructive interaction states */
+  --color-destructive-hover: var(--destructive-hover);   /* #B91C1C */
+  --color-destructive-active: var(--destructive-active); /* #991B1B */
+
+  /* Semantic: Success */
+  --color-success: var(--success);               /* #65A30D */
+  --color-success-muted: var(--success-muted);   /* #F0FDF4 */
+  --color-success-border: var(--success-border); /* #BBF7D0 */
+
+  /* Semantic: Warning */
+  --color-warning: var(--warning);               /* #CA8A04 */
+  --color-warning-muted: var(--warning-muted);   /* #FEFCE8 */
+  --color-warning-border: var(--warning-border); /* #FEF08A */
+
+  /* Semantic: Error (soft, for backgrounds/borders — text uses --destructive) */
+  --color-error-muted: var(--error-muted);       /* #FEF2F2 */
+  --color-error-border: var(--error-border);     /* #FECACA */
+
+  /* Semantic: Info */
+  --color-info: var(--info);                     /* #0284C7 */
+  --color-info-muted: var(--info-muted);         /* #F0F9FF */
+  --color-info-border: var(--info-border);       /* #BAE6FD */
+
+  /* ── CampusOne — completely flat, no shadows ────────────────────── */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+
+  /* ── Font stacks ─────────────────────────────────────────────────────── */
+  /* font-display → Song Myung (display / headings serif) */
+  --font-display: 'Song Myung', Georgia, 'Times New Roman', serif;
+  /* font-serif → same as display (alias) */
+  --font-serif: 'Song Myung', Georgia, 'Times New Roman', serif;
+  /* font-sans → Pretendard (UI / body) */
+  --font-sans: Pretendard, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  /* font-heading → Pretendard semibold (functional headings, structural titles)
+     Use this when you need weight contrast. Song Myung has only Regular (400),
+     so font-display cannot go bold — use font-heading for weighted headings instead. */
+  --font-heading: Pretendard, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  /* font-mono → Source Code Pro (code) */
+  --font-mono: 'Source Code Pro', 'Fira Code', Consolas, monospace;
+}
+
+:root {
+  /* ── Brand ───────────────────────────────────────────────────────────── */
+  --primary: #78716C;
+  --primary-foreground: #FAFAF9;
+  --primary-hover: #57534E;
+  --primary-active: #44403C;
+  --secondary: #F5F5F4;
+  --secondary-foreground: #78716C;
+
+  /* ── Surfaces ────────────────────────────────────────────────────────── */
+  --background: #FAFAF9;
+  --foreground: #1C1917;
+  --card: #FAFAF9;
+  --card-foreground: #1C1917;
+  --popover: #FAFAF9;
+  --popover-foreground: #1C1917;
+
+  /* ── Muted / Accent ──────────────────────────────────────────────────── */
+  --muted: #F5F5F4;
+  --muted-foreground: #A8A29E;
+  --accent: #EFEDEB;
+  --accent-foreground: #1C1917;
+
+  /* ── Semantic ────────────────────────────────────────────────────────── */
+  --destructive: #DC2626;
+  --destructive-foreground: #FAFAF9;
+  --destructive-hover: #B91C1C;
+  --destructive-active: #991B1B;
+
+  /* ── Borders & ring ──────────────────────────────────────────────────── */
+  --border: #E7E5E4;
+  --input: #D6D3D1;
+  --ring: #78716C;
+
+  /* ── Geometry ────────────────────────────────────────────────────────── */
+  --radius: 0px;
+
+  /* ── CampusOne extended ──────────────────────────────────────────── */
+  --prose: #57534E;           /* Text Secondary — bylines, metadata, captions */
+  --success: #65A30D;
+  --success-muted: #F0FDF4;
+  --success-border: #BBF7D0;
+  --warning: #CA8A04;
+  --warning-muted: #FEFCE8;
+  --warning-border: #FEF08A;
+  --error-muted: #FEF2F2;
+  --error-border: #FECACA;
+  --info: #0284C7;
+  --info-muted: #F0F9FF;
+  --info-border: #BAE6FD;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+
+/* ── CampusOne utilities ─────────────────────────────────────────────── */
+@layer utilities {
+  /* Section label: metadata headers above groups of form fields or detail rows */
+  .label-section {
+    @apply text-[13px] font-medium text-muted-foreground uppercase tracking-wider;
+  }
+
+  /* Eyebrow label: breadcrumb-style page category or field key (smaller than label-section) */
+  .label-eyebrow {
+    @apply text-xs text-muted-foreground uppercase tracking-wider;
+  }
+
+  /* Functional heading: Pretendard semibold for structural / UI headings.
+     Use when bold weight is visually required. Do NOT apply font-semibold to
+     font-display elements — Song Myung has only Regular (400). */
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+}
+
+/* ── Print styles ────────────────────────────────────────────────────────── */
+@layer base {
+  @media print {
+    @page {
+      margin: 2cm;
+      size: A4;
+    }
+
+    body {
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #000;
+      background: #fff;
+    }
+
+    /* Remove interactive chrome */
+    header, footer, nav, .print\:hidden {
+      display: none !important;
+    }
+
+    /* Flatten borders to solid black for print legibility */
+    [class*="border"] {
+      border-color: #999 !important;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+}
+
+/* CampusOne focus ring: white offset + primary outer */
+[data-slot]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[role="checkbox"]:focus-visible,
+[role="radio"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="combobox"]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring) !important;
+}
