@@ -16,21 +16,21 @@ function Stepper({ steps, currentStep, className }: StepperProps) {
 
         return (
           <div key={index} className="flex items-center flex-1 last:flex-none">
-            <div className="flex flex-col items-center gap-1.5">
+            <div className="flex flex-col items-center gap-2">
               <div
                 className={cn(
-                  "flex size-8 items-center justify-center border-2 text-sm font-medium transition-colors shrink-0",
-                  isCompleted && "border-primary bg-primary text-primary-foreground",
-                  isCurrent && "border-primary bg-background text-primary",
-                  !isCompleted && !isCurrent && "border-border bg-background text-muted-foreground"
+                  "flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold transition-colors shrink-0",
+                  isCompleted && "border-lime bg-lime text-lime-foreground",
+                  isCurrent && "border-foreground bg-transparent text-foreground",
+                  !isCompleted && !isCurrent && "border-border bg-transparent text-muted-foreground"
                 )}
               >
                 {isCompleted ? <CheckIcon className="size-4" /> : <span>{index + 1}</span>}
               </div>
               <span
                 className={cn(
-                  "text-xs text-center leading-tight max-w-16",
-                  isCurrent && "text-foreground font-medium",
+                  "text-xs font-semibold uppercase text-center leading-tight max-w-16",
+                  isCurrent && "text-foreground",
                   !isCurrent && "text-muted-foreground"
                 )}
               >
@@ -40,8 +40,8 @@ function Stepper({ steps, currentStep, className }: StepperProps) {
             {index < steps.length - 1 && (
               <div
                 className={cn(
-                  "flex-1 h-px mx-1 mb-5 transition-colors",
-                  isCompleted ? "bg-primary" : "bg-border"
+                  "flex-1 h-px mx-1 mb-6 transition-colors",
+                  isCompleted ? "bg-lime" : "bg-border"
                 )}
               />
             )}

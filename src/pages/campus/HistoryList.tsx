@@ -78,36 +78,35 @@ export default function HistoryList() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
-      <div className="mb-10">
-        <h1 className="font-display text-4xl text-foreground mb-3">신청내역</h1>
-        <p className="text-prose">본인이 신청한 과정의 현황을 확인하세요.</p>
+    <div className="max-w-330 mx-auto px-10 py-20">
+      <div className="mb-12">
+        <h1 className="font-display text-5xl font-extrabold text-foreground uppercase tracking-tight mb-4">신청내역</h1>
+        <p className="text-base font-medium text-prose">본인이 신청한 과정의 현황을 확인하세요.</p>
       </div>
 
       {loading ? (
-        <div className="border border-border divide-y divide-border">
+        <div className="rounded-lg border border-border divide-y divide-border">
           {[1, 2, 3].map((i) => (
             <div key={i} className="px-6 py-5 flex items-center gap-4">
               <Skeleton className="h-4 w-48" />
               <Skeleton className="h-4 w-24 ml-auto" />
               <Skeleton className="h-6 w-16" />
-              <Skeleton className="h-9 w-20" />
+              <Skeleton className="h-10 w-24" />
             </div>
           ))}
         </div>
       ) : applications.length === 0 ? (
-        <div className="text-center py-24 border border-border flex flex-col items-center gap-4">
-          <ClipboardListIcon className="size-12 text-muted-foreground" />
-          <p className="text-prose">신청한 과정이 없습니다.</p>
+        <div className="text-center py-24 rounded-lg bg-card flex flex-col items-center gap-4">
+          <ClipboardListIcon className="size-14 text-muted-foreground" />
+          <p className="text-prose font-medium text-lg">신청한 과정이 없습니다.</p>
           <Button variant="outline" onClick={() => navigate("/courses")}>
             교육과정 보기
           </Button>
         </div>
       ) : (
         <>
-          {/* Table header */}
-          <div className="border border-border">
-            <div className="grid grid-cols-[1fr_120px_104px_176px] px-6 py-3 bg-muted label-section">
+          <div className="rounded-lg border border-border overflow-hidden">
+            <div className="grid grid-cols-[1fr_120px_104px_176px] px-6 py-4 bg-muted label-section">
               <span>과정명</span>
               <span>접수일</span>
               <span>상태</span>
@@ -117,13 +116,13 @@ export default function HistoryList() {
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="grid grid-cols-[1fr_120px_104px_176px] px-6 py-4 items-center hover:bg-muted/40 transition-colors cursor-pointer"
+                  className="grid grid-cols-[1fr_120px_104px_176px] px-6 py-5 items-center hover:bg-muted/40 transition-colors cursor-pointer"
                   onClick={() => navigate(`/history/${app.id}`)}
                 >
                   <div>
-                    <p className="text-sm font-medium text-foreground">{app.courseName}</p>
+                    <p className="text-sm font-bold text-foreground">{app.courseName}</p>
                   </div>
-                  <span className="text-sm text-prose">{formatDate(app.appliedAt)}</span>
+                  <span className="text-sm font-medium text-prose">{formatDate(app.appliedAt)}</span>
                   <Badge variant={STATUS_VARIANTS[app.status]}>{app.status}</Badge>
                   <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                     {(app.status === "접수" || app.status === "서류검토중") && (

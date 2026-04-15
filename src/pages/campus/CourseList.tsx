@@ -80,43 +80,43 @@ function CourseCard({ course, onApply }: { course: Course; onApply: (id: string)
   const pct = Math.round((course.applied / course.quota) * 100)
 
   return (
-    <div className="border border-border bg-background flex flex-col transition-colors hover:border-input">
-      <div className="px-7 pt-7 pb-7 flex-1">
+    <div className="rounded-lg bg-card flex flex-col transition-all duration-200 hover:bg-muted">
+      <div className="px-10 pt-10 pb-8 flex-1">
         <div className="flex items-start justify-between gap-3 mb-4">
-          <h3 className="font-display text-xl text-foreground leading-snug">{course.name}</h3>
+          <h3 className="font-display text-xl font-bold text-foreground leading-snug">{course.name}</h3>
           <Badge variant="secondary" className="shrink-0 mt-0.5">
             {course.level}
           </Badge>
         </div>
-        <p className="text-sm text-prose leading-relaxed mb-6">{course.description}</p>
+        <p className="text-sm font-medium text-prose leading-relaxed mb-6">{course.description}</p>
 
-        <div className="space-y-2.5 text-sm">
-          <div className="flex items-center gap-2.5 text-prose">
+        <div className="space-y-3 text-sm">
+          <div className="flex items-center gap-3 text-prose">
             <CalendarIcon className="size-4 shrink-0" />
             <span>
               접수기간{" "}
-              <span className="text-foreground">
+              <span className="text-foreground font-medium">
                 {formatDate(course.applyStart)} – {formatDate(course.applyEnd)}
               </span>
             </span>
           </div>
-          <div className="flex items-center gap-2.5 text-prose">
+          <div className="flex items-center gap-3 text-prose">
             <BookOpenIcon className="size-4 shrink-0" />
             <span>
               수업기간{" "}
-              <span className="text-foreground">
+              <span className="text-foreground font-medium">
                 {formatDate(course.classStart)} – {formatDate(course.classEnd)}
               </span>
             </span>
           </div>
-          <div className="flex items-center gap-2.5 text-prose">
+          <div className="flex items-center gap-3 text-prose">
             <UsersIcon className="size-4 shrink-0" />
             <span>
               모집인원{" "}
-              <span className="text-foreground">
+              <span className="text-foreground font-medium">
                 {course.quota}명
               </span>
-              <span className="text-muted-foreground ml-1.5">
+              <span className="text-muted-foreground ml-2">
                 (잔여 {remaining}명 · {pct}% 마감)
               </span>
             </span>
@@ -125,16 +125,16 @@ function CourseCard({ course, onApply }: { course: Course; onApply: (id: string)
       </div>
 
       {/* Progress bar */}
-      <div className="px-7 pb-7">
-        <div className="h-1 bg-border w-full">
+      <div className="px-10 pb-6">
+        <div className="h-1 bg-accent rounded-full w-full overflow-hidden">
           <div
-            className="h-full bg-primary transition-all"
+            className="h-full bg-lime rounded-full transition-all"
             style={{ width: `${pct}%` }}
           />
         </div>
       </div>
 
-      <div className="px-7 py-5 border-t border-border">
+      <div className="px-10 py-6 border-t border-border">
         <Button className="w-full" onClick={() => onApply(course.id)}>
           지원하기
         </Button>
@@ -162,30 +162,30 @@ export default function CourseList() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
-      <div className="mb-10">
-        <h1 className="font-display text-4xl text-foreground mb-3">교육과정</h1>
-        <p className="text-prose">현재 접수 중인 과정입니다. 원하시는 과정을 선택하여 지원하세요.</p>
+    <div className="max-w-330 mx-auto px-10 py-20">
+      <div className="mb-12">
+        <h1 className="font-display text-5xl font-extrabold text-foreground uppercase tracking-tight mb-4">교육과정</h1>
+        <p className="text-base font-medium text-prose">현재 접수 중인 과정입니다. 원하시는 과정을 선택하여 지원하세요.</p>
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="border border-border p-7 space-y-4">
+            <div key={i} className="rounded-lg bg-card p-10 space-y-4">
               <Skeleton className="h-6 w-3/4" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-5/6" />
               <Skeleton className="h-4 w-2/3" />
-              <Skeleton className="h-12 w-full mt-2" />
+              <Skeleton className="h-14 w-full mt-4" />
             </div>
           ))}
         </div>
       ) : MOCK_COURSES.length === 0 ? (
-        <div className="text-center py-24 border border-border">
-          <p className="text-prose text-lg">현재 접수 중인 과정이 없습니다.</p>
+        <div className="text-center py-24 rounded-lg bg-card">
+          <p className="text-prose text-lg font-medium">현재 접수 중인 과정이 없습니다.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {MOCK_COURSES.map((course) => (
             <CourseCard key={course.id} course={course} onApply={handleApply} />
           ))}

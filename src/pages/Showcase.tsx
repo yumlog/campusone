@@ -58,7 +58,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="py-12 border-t border-border first:border-t-0 first:pt-0">
-      <h2 className="mb-8 font-display text-[22px] font-normal text-foreground tracking-[-0.01em]">
+      <h2 className="mb-8 font-display text-3xl font-extrabold text-foreground uppercase tracking-tight">
         {title}
       </h2>
       {children}
@@ -101,76 +101,74 @@ export function Showcase() {
   return (
     <div className="min-h-screen bg-background">
       {/* ── 페이지 헤더 ── */}
-      <header className="border-b border-border px-12 py-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-3">
+      <header className="border-b border-border px-12 py-14">
+        <p className="text-xs font-bold uppercase tracking-widest text-lime mb-3">
           디자인 시스템
         </p>
-        <h1 className="font-display text-[40px] font-bold text-foreground tracking-[-0.02em] leading-[1.2]">
+        <h1 className="font-display text-6xl font-extrabold text-foreground uppercase tracking-tight leading-none">
           CampusOne
         </h1>
-        <p className="mt-3 text-[17px] text-prose">
-          미니멀 · 젠 · 집중을 방해하지 않는
+        <p className="mt-4 text-lg font-medium text-prose">
+          JINRO Soju 인스파이어드 — 볼드 · 다크 · 프리미엄
         </p>
       </header>
 
-      <main className="max-w-[960px] mx-auto px-12 pb-24">
+      <main className="max-w-240 mx-auto px-12 pb-24">
 
         {/* ── 타이포그래피 ── */}
         <Section id="typography" title="타이포그래피">
           <div className="space-y-6">
             <div className="py-4 border-b border-border">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-4">디스플레이 / 세리프</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">디스플레이 / Poppins</p>
               <div className="space-y-5">
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Display 40px</span>
-                  <p className="font-display text-[40px] font-bold tracking-[-0.02em] leading-[1.2] text-foreground">
-                    조용한 마음은 깊이 읽는다.
+                  <span className="text-xs text-muted-foreground font-mono mr-4">Display 128px / 900</span>
+                  <p className="font-display text-8xl font-black uppercase tracking-tighter leading-none text-foreground">
+                    JINRO
                   </p>
                 </div>
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Headline 30px</span>
-                  <p className="font-display text-[30px] font-bold tracking-[-0.015em] leading-[1.3] text-foreground">
-                    생각은 고요한 물처럼 가라앉는다.
+                  <span className="text-xs text-muted-foreground font-mono mr-4">H1 72px / 800</span>
+                  <p className="font-display text-6xl font-extrabold uppercase tracking-tight leading-none text-foreground">
+                    CAMPUSONE
                   </p>
                 </div>
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Subhead 22px</span>
-                  <p className="font-display text-[22px] font-normal tracking-[-0.01em] leading-[1.4] text-foreground">
-                    Song Myung 서체의 섹션 제목
+                  <span className="text-xs text-muted-foreground font-mono mr-4">H2 56px / 800</span>
+                  <p className="font-display text-5xl font-extrabold uppercase tracking-tight leading-tight text-foreground">
+                    EDUCATION
+                  </p>
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground font-mono mr-4">H3 40px / 800</span>
+                  <p className="font-display text-4xl font-extrabold uppercase text-foreground">
+                    카드 타이틀
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="py-4 border-b border-border">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-4">본문 / 산세리프</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">본문 / Poppins</p>
               <div className="space-y-4">
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Body Large 20px</span>
-                  <span className="text-[20px] leading-[1.75] text-foreground">대표 문단 — 글의 첫 문장.</span>
+                  <span className="text-xs text-muted-foreground font-mono mr-4">Body 20px / 500</span>
+                  <span className="text-xl font-medium leading-relaxed text-foreground">주 본문 텍스트. 여백은 비어 있는 것이 아니라 생각이 숨 쉬는 공간입니다.</span>
                 </div>
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Body 17px</span>
-                  <span className="text-[17px] leading-[1.8] text-foreground">기본 읽기 본문. 여백은 비어 있는 것이 아니라 생각이 숨 쉬는 공간이며, 아이디어가 형태를 갖추는 여유입니다.</span>
+                  <span className="text-xs text-muted-foreground font-mono mr-4">Button 18px / 700</span>
+                  <span className="text-lg font-bold uppercase tracking-wide text-foreground">CTA 버튼 레이블</span>
                 </div>
                 <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Body Small 15px</span>
-                  <span className="text-[15px] leading-[1.7] text-prose">사이드바 텍스트, 각주, 보조 설명.</span>
-                </div>
-                <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Caption 13px</span>
-                  <span className="text-[13px] leading-[1.5] tracking-[0.01em] text-prose">이미지 캡션, 날짜, 메타데이터.</span>
-                </div>
-                <div>
-                  <span className="text-[11px] text-muted-foreground font-mono mr-4">Overline 11px</span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">카테고리 레이블</span>
+                  <span className="text-xs text-muted-foreground font-mono mr-4">Caption 14px / 600</span>
+                  <span className="text-sm font-semibold uppercase tracking-wider text-prose">뱃지, 메타데이터, 레이블</span>
                 </div>
               </div>
             </div>
 
             <div className="py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-4">모노 / 코드</p>
-              <code className="font-mono text-[15px] leading-[1.7] bg-muted px-2 py-1 text-foreground">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">모노 / 코드</p>
+              <code className="font-mono text-sm leading-relaxed bg-accent rounded-sm px-3 py-1.5 text-foreground">
                 const stream = new CampusOne()
               </code>
             </div>
@@ -181,38 +179,39 @@ export function Showcase() {
         <Section id="colors" title="색상 팔레트">
           <div className="space-y-8">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-5">브랜드</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">브랜드</p>
               <div className="flex gap-6 flex-wrap">
-                <Swatch hex="#78716C" name="Primary" role="Stone — UI 앵커" />
-                <Swatch hex="#A8A29E" name="Secondary" role="Sage — 보조 강조" />
-                <Swatch hex="#1C1917" name="Tertiary" role="웜 블랙 — 강조 헤딩" />
+                <Swatch hex="#121212" name="JINRO Black" role="Primary BG — 다크 캔버스" />
+                <Swatch hex="#FFFFFF" name="JINRO White" role="Primary Text / CTA" />
+                <Swatch hex="#99ED47" name="Acid Lime" role="하이라이트 액센트" />
               </div>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-5">서피스</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">액센트</p>
               <div className="flex gap-6 flex-wrap">
-                <Swatch hex="#FAFAF9" name="Background" role="따뜻한 흰색 배경" />
-                <Swatch hex="#F5F5F4" name="Surface" role="카드 배경" />
-                <Swatch hex="#EFEDEB" name="Surface Raised" role="호버 / 콜아웃" />
+                <Swatch hex="#FF6A6F" name="Coral Red" role="제품 카드 / 강조" />
+                <Swatch hex="#E01770" name="Hot Pink" role="2차 CTA / 프로모" />
+                <Swatch hex="#F082B2" name="Soft Pink" role="라이트 제품 액센트" />
+                <Swatch hex="#28ADE3" name="Sky Blue" role="쿨 액센트 / 정보" />
               </div>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-5">콘텐츠 & 보더</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">뉴트럴</p>
               <div className="flex gap-6 flex-wrap">
-                <Swatch hex="#1C1917" name="Text Primary" role="본문 / 헤딩" />
-                <Swatch hex="#57534E" name="Text Secondary" role="부제목 / 메타" />
-                <Swatch hex="#A8A29E" name="Text Tertiary" role="플레이스홀더" />
-                <Swatch hex="#E7E5E4" name="Border Subtle" role="구분선" />
-                <Swatch hex="#D6D3D1" name="Border Medium" role="입력 / 카드" />
+                <Swatch hex="#222222" name="Dark Charcoal" role="카드 호버" />
+                <Swatch hex="#2C2C2C" name="Mid Charcoal" role="2차 서피스" />
+                <Swatch hex="#7A7A7A" name="Medium Grey" role="플레이스홀더" />
+                <Swatch hex="#C2C2C2" name="Light Grey" role="프로즈 텍스트" />
+                <Swatch hex="#FEFFF0" name="Off-White" role="에디토리얼 배경" />
               </div>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground mb-5">시맨틱</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-5">시맨틱</p>
               <div className="flex gap-6 flex-wrap">
-                <Swatch hex="#65A30D" name="성공" role="완료 확인" />
-                <Swatch hex="#CA8A04" name="경고" role="주의 사항" />
-                <Swatch hex="#DC2626" name="오류" role="삭제 / 에러" />
-                <Swatch hex="#78716C" name="정보" role="중립 안내" />
+                <Swatch hex="#12DF49" name="성공" role="완료 확인" />
+                <Swatch hex="#FFD935" name="경고" role="주의 사항" />
+                <Swatch hex="#F23045" name="오류" role="삭제 / 에러" />
+                <Swatch hex="#28ADE3" name="정보" role="안내" />
               </div>
             </div>
           </div>

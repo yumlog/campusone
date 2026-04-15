@@ -62,7 +62,7 @@ function ReadField({ label, value }: { label: string; value: string }) {
   return (
     <div className="space-y-1">
       <dt className="label-eyebrow">{label}</dt>
-      <dd className="text-sm text-foreground py-2 border-b border-border">{value || "—"}</dd>
+      <dd className="text-sm font-medium text-foreground py-3 border-b border-border">{value || "—"}</dd>
     </div>
   )
 }
@@ -82,8 +82,8 @@ export default function HistoryDetail() {
 
   if (!app) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <p className="text-prose">신청 내역을 찾을 수 없습니다.</p>
+      <div className="max-w-3xl mx-auto px-10 py-24 text-center">
+        <p className="text-prose font-medium text-lg">신청 내역을 찾을 수 없습니다.</p>
         <Button variant="outline" className="mt-6" onClick={() => navigate("/history")}>
           목록으로 돌아가기
         </Button>
@@ -96,30 +96,30 @@ export default function HistoryDetail() {
   const canEdit = !["서류합격", "면접합격", "최종합격", "등록대기", "납부완료", "등록취소"].includes(app.status)
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-10 py-20">
       {/* Back */}
       <button
         onClick={() => navigate("/history")}
-        className="flex items-center gap-2 text-sm text-prose hover:text-foreground transition-colors mb-8"
+        className="flex items-center gap-2 text-sm font-semibold text-prose hover:text-lime transition-colors mb-8 uppercase"
       >
         <ArrowLeftIcon className="size-4" />
         신청내역 목록
       </button>
 
       {/* Header */}
-      <div className="flex items-start justify-between gap-4 mb-8">
+      <div className="flex items-start justify-between gap-4 mb-10">
         <div>
-          <p className="label-eyebrow mb-1">신청내역 상세</p>
-          <h1 className="font-display text-3xl text-foreground">{app.courseName}</h1>
-          <p className="text-sm text-prose mt-1">접수일: {formatDate(app.appliedAt)}</p>
+          <p className="label-eyebrow mb-2">신청내역 상세</p>
+          <h1 className="font-display text-4xl font-extrabold text-foreground uppercase tracking-tight">{app.courseName}</h1>
+          <p className="text-sm font-medium text-prose mt-2">접수일: {formatDate(app.appliedAt)}</p>
         </div>
         <Badge variant={STATUS_VARIANTS[app.status]} className="mt-1">{app.status}</Badge>
       </div>
 
       {/* Progress steps */}
       {!isCancelled ? (
-        <div className="border border-border p-6 mb-8">
-          <p className="label-section mb-5">진행 현황</p>
+        <div className="rounded-lg border border-border bg-card p-8 mb-10">
+          <p className="label-section mb-6">진행 현황</p>
           <div className="flex items-center">
             {PROGRESS_STEPS.map((step, index) => {
               const isCompleted = index < progressIdx
@@ -129,20 +129,20 @@ export default function HistoryDetail() {
                 <div key={step} className="flex items-center flex-1 last:flex-none">
                   <div className="flex flex-col items-center gap-2">
                     <div className={cn(
-                      "flex size-9 items-center justify-center",
-                      isCompleted && "text-success",
-                      isCurrent && "text-primary",
+                      "flex size-10 items-center justify-center rounded-full",
+                      isCompleted && "text-lime bg-lime/10",
+                      isCurrent && "text-foreground bg-foreground/10",
                       !isCompleted && !isCurrent && "text-muted-foreground"
                     )}>
                       {isCompleted ? (
-                        <CheckCircle2Icon className="size-9" />
+                        <CheckCircle2Icon className="size-10" />
                       ) : (
-                        <CircleIcon className={cn("size-9", isCurrent && "fill-primary/10")} />
+                        <CircleIcon className={cn("size-10", isCurrent && "fill-foreground/10")} />
                       )}
                     </div>
                     <span className={cn(
-                      "text-xs text-center",
-                      isCurrent && "text-foreground font-medium",
+                      "text-xs font-bold uppercase text-center",
+                      isCurrent && "text-foreground",
                       !isCurrent && "text-muted-foreground"
                     )}>
                       {step}
@@ -150,8 +150,8 @@ export default function HistoryDetail() {
                   </div>
                   {index < PROGRESS_STEPS.length - 1 && (
                     <div className={cn(
-                      "flex-1 h-px mx-2 mb-5",
-                      isCompleted ? "bg-success" : "bg-border"
+                      "flex-1 h-px mx-3 mb-6",
+                      isCompleted ? "bg-lime" : "bg-border"
                     )} />
                   )}
                 </div>
@@ -160,15 +160,15 @@ export default function HistoryDetail() {
           </div>
         </div>
       ) : (
-        <div className="border border-error-border bg-error-muted px-6 py-4 mb-8 text-sm text-destructive">
+        <div className="rounded-sm border border-error-border bg-error-muted px-6 py-5 mb-10 text-sm font-bold text-destructive uppercase">
           이 신청은 취소되었습니다.
         </div>
       )}
 
       {/* Application content (readonly) */}
-      <div className="border border-border p-6 mb-6">
-        <p className="label-section mb-5">신청서 내용</p>
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-4">
+      <div className="rounded-lg border border-border bg-card p-8 mb-8">
+        <p className="label-section mb-6">신청서 내용</p>
+        <dl className="grid grid-cols-2 gap-x-8 gap-y-5">
           <ReadField label="이름" value={app.name} />
           <ReadField label="이메일" value={app.email} />
           <ReadField label="국적" value={app.nationality} />
@@ -179,7 +179,7 @@ export default function HistoryDetail() {
         </dl>
       </div>
 
-      <Separator className="mb-6" />
+      <Separator className="mb-8" />
 
       {/* Action buttons */}
       <div className="flex flex-wrap gap-3 justify-end">

@@ -2,7 +2,6 @@ import * as React from "react"
 import { Link, useNavigate, useLocation } from "react-router-dom"
 import { useAuth } from "@/contexts/AuthContext"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 
 type Lang = "KO" | "EN" | "ZH"
@@ -39,26 +38,26 @@ function PortalLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {/* Header */}
+      {/* Header — JINRO nav: dark bg, no border-radius */}
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-330 mx-auto px-10 h-14 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/courses" className="flex flex-col leading-tight">
-            <span className="font-display text-xl text-foreground tracking-tight">CampusOne</span>
-            <span className="text-[10px] text-muted-foreground tracking-widest uppercase">입학포털</span>
+          <Link to="/courses" className="flex items-center gap-2">
+            <span className="font-display text-xl font-bold text-foreground uppercase tracking-tight">CampusOne</span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">입학포털</span>
           </Link>
 
           {/* Center nav */}
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 className={cn(
-                  "text-sm transition-colors",
+                  "px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-colors rounded-[200px]",
                   location.pathname.startsWith(item.href)
-                    ? "text-foreground font-medium"
-                    : "text-prose hover:text-foreground"
+                    ? "text-foreground bg-muted"
+                    : "text-prose hover:text-lime"
                 )}
               >
                 {item.label}
@@ -68,16 +67,16 @@ function PortalLayout({ children }: { children: React.ReactNode }) {
 
           {/* Right: language + auth */}
           <div className="flex items-center gap-4">
-            {/* Language toggle — AP.CM.00.00 */}
-            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            {/* Language toggle */}
+            <div className="flex items-center gap-1 text-xs font-semibold text-muted-foreground uppercase">
               {(["KO", "EN", "ZH"] as Lang[]).map((l, i) => (
                 <React.Fragment key={l}>
                   {i > 0 && <span className="text-border">|</span>}
                   <button
                     onClick={() => setLang(l)}
                     className={cn(
-                      "px-1 py-0.5 transition-colors",
-                      lang === l ? "text-foreground font-medium" : "hover:text-foreground"
+                      "px-1.5 py-0.5 transition-colors",
+                      lang === l ? "text-lime" : "hover:text-foreground"
                     )}
                   >
                     {l}
@@ -86,11 +85,11 @@ function PortalLayout({ children }: { children: React.ReactNode }) {
               ))}
             </div>
 
-            <Separator orientation="vertical" className="h-4" />
+            <div className="w-px h-4 bg-border" />
 
             {isLoggedIn ? (
               <div className="flex items-center gap-3">
-                <span className="text-sm text-prose">{userName}</span>
+                <span className="text-sm font-medium text-prose">{userName}</span>
                 <Button variant="outline" size="sm" onClick={handleLogout}>
                   로그아웃
                 </Button>
@@ -107,11 +106,11 @@ function PortalLayout({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
-      <footer className="border-t border-border mt-16">
-        <div className="max-w-6xl mx-auto px-6 py-8 text-xs text-muted-foreground flex items-center justify-between">
-          <span className="font-display text-sm text-foreground">CampusOne</span>
-          <span>© 2026 CampusOne. All rights reserved.</span>
+      {/* Footer — JINRO dark */}
+      <footer className="border-t border-border mt-20">
+        <div className="max-w-330 mx-auto px-10 py-10 text-sm text-muted-foreground flex items-center justify-between">
+          <span className="font-display font-bold text-foreground uppercase">CampusOne</span>
+          <span className="text-xs">&copy; 2026 CampusOne. All rights reserved.</span>
         </div>
       </footer>
     </div>

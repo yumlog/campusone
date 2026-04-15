@@ -55,8 +55,8 @@ export default function AcceptanceLetter() {
 
   if (!doc) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <p className="text-prose">합격통지서를 찾을 수 없습니다.</p>
+      <div className="max-w-3xl mx-auto px-10 py-24 text-center">
+        <p className="text-prose font-medium text-lg">합격통지서를 찾을 수 없습니다.</p>
         <Button variant="outline" className="mt-6" onClick={() => navigate("/history")}>
           목록으로 돌아가기
         </Button>
@@ -65,12 +65,12 @@ export default function AcceptanceLetter() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-10 py-20">
       {/* Controls (screen only) */}
-      <div className="flex items-center justify-between mb-8 print:hidden">
+      <div className="flex items-center justify-between mb-10 print:hidden">
         <button
           onClick={() => navigate(`/history/${id}`)}
-          className="flex items-center gap-2 text-sm text-prose hover:text-foreground transition-colors"
+          className="flex items-center gap-2 text-sm font-semibold text-prose hover:text-lime transition-colors uppercase"
         >
           <ArrowLeftIcon className="size-4" />
           신청내역 상세
@@ -81,26 +81,26 @@ export default function AcceptanceLetter() {
         </Button>
       </div>
 
-      {/* Document */}
-      <div className="border border-border p-12 print:border-none print:p-0" id="print-area">
+      {/* Document — uses off-white warm background for editorial context */}
+      <div className="rounded-xl border border-border bg-[#FEFFF0] text-[#121212] p-14 print:border-none print:p-0 print:bg-white print:text-black" id="print-area">
         {/* Header */}
         <div className="text-center mb-10">
-          <p className="font-display text-2xl text-foreground mb-1">CampusOne 국제교류처</p>
-          <p className="text-xs text-muted-foreground tracking-widest uppercase">Office of International Affairs</p>
+          <p className="font-display text-2xl font-bold uppercase tracking-tight mb-1">CampusOne 국제교류처</p>
+          <p className="text-xs font-semibold text-[#7A7A7A] tracking-widest uppercase">Office of International Affairs</p>
         </div>
 
-        <Separator className="mb-10" />
+        <Separator className="mb-10 bg-[#DDDDDD]" />
 
         {/* Title */}
-        <div className="text-center mb-12">
-          <h1 className="font-display text-4xl text-foreground tracking-wide">합 격 통 지 서</h1>
-          <p className="text-sm text-muted-foreground mt-3">Certificate of Admission</p>
+        <div className="text-center mb-14">
+          <h1 className="font-display text-5xl font-extrabold uppercase tracking-wider">합 격 통 지 서</h1>
+          <p className="text-sm font-medium text-[#7A7A7A] mt-3">Certificate of Admission</p>
         </div>
 
         {/* Content */}
         <div className="space-y-8 text-sm leading-relaxed">
-          <div className="border border-border">
-            <div className="grid grid-cols-[120px_1fr] divide-y divide-border">
+          <div className="border border-[#DDDDDD] rounded-sm overflow-hidden">
+            <div className="divide-y divide-[#DDDDDD]">
               {[
                 ["성명", doc.name],
                 ["국적", doc.nationality],
@@ -109,32 +109,32 @@ export default function AcceptanceLetter() {
                 ["과정명", doc.courseName],
                 ["수업기간", `${formatDate(doc.classStart)} ~ ${formatDate(doc.classEnd)}`],
               ].map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[120px_1fr]">
-                  <div className="px-4 py-3 bg-muted text-xs font-medium text-muted-foreground uppercase tracking-wider flex items-center">
+                <div key={label} className="grid grid-cols-[140px_1fr]">
+                  <div className="px-5 py-3 bg-[#DDDDDD] text-xs font-bold text-[#222222] uppercase tracking-wider flex items-center">
                     {label}
                   </div>
-                  <div className="px-4 py-3 text-foreground">{value}</div>
+                  <div className="px-5 py-3 font-medium">{value}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="text-foreground leading-8 text-center px-4">
+          <p className="font-medium leading-8 text-center px-4">
             위 학생은 CampusOne 입학 전형 심사를 통과하여<br />
             상기 과정에 합격하였음을 통지합니다.
           </p>
         </div>
 
         {/* Footer */}
-        <div className="mt-16 text-center space-y-2">
-          <p className="text-sm text-foreground">{formatDate(doc.issuedAt)}</p>
-          <p className="font-display text-xl text-foreground mt-4">CampusOne 총장</p>
-          <div className="w-24 h-px bg-foreground mx-auto mt-2" />
+        <div className="mt-20 text-center space-y-2">
+          <p className="text-sm font-medium">{formatDate(doc.issuedAt)}</p>
+          <p className="font-display text-xl font-bold uppercase mt-4">CampusOne 총장</p>
+          <div className="w-24 h-px bg-[#121212] mx-auto mt-2" />
         </div>
 
-        <Separator className="mt-10 mb-5" />
+        <Separator className="mt-12 mb-5 bg-[#DDDDDD]" />
 
-        <div className="flex justify-between text-xs text-muted-foreground">
+        <div className="flex justify-between text-xs font-medium text-[#7A7A7A]">
           <span>문서번호: {doc.docNo}</span>
           <span>발급일: {formatDate(doc.issuedAt)}</span>
         </div>

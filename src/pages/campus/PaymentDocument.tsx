@@ -44,8 +44,8 @@ export default function PaymentDocument() {
 
   if (!doc) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <p className="text-prose">납부 문서를 찾을 수 없습니다.</p>
+      <div className="max-w-3xl mx-auto px-10 py-24 text-center">
+        <p className="text-prose font-medium text-lg">납부 문서를 찾을 수 없습니다.</p>
         <Button variant="outline" className="mt-6" onClick={() => navigate("/history")}>
           목록으로 돌아가기
         </Button>
@@ -54,12 +54,12 @@ export default function PaymentDocument() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-10 py-20">
       {/* Controls (screen only) */}
-      <div className="flex items-center justify-between mb-8 print:hidden">
+      <div className="flex items-center justify-between mb-10 print:hidden">
         <button
           onClick={() => navigate(`/history/${id}`)}
-          className="flex items-center gap-2 text-sm text-prose hover:text-foreground transition-colors"
+          className="flex items-center gap-2 text-sm font-semibold text-prose hover:text-lime transition-colors uppercase"
         >
           <ArrowLeftIcon className="size-4" />
           신청내역 상세
@@ -70,30 +70,30 @@ export default function PaymentDocument() {
         </Button>
       </div>
 
-      {/* Document */}
-      <div className="border border-border p-12 print:border-none print:p-0">
+      {/* Document — editorial warm background */}
+      <div className="rounded-xl border border-border bg-[#FEFFF0] text-[#121212] p-14 print:border-none print:p-0 print:bg-white print:text-black">
         {/* Header */}
         <div className="text-center mb-10">
-          <p className="font-display text-2xl text-foreground mb-1">CampusOne 국제교류처</p>
-          <p className="text-xs text-muted-foreground tracking-widest uppercase">Office of International Affairs</p>
+          <p className="font-display text-2xl font-bold uppercase tracking-tight mb-1">CampusOne 국제교류처</p>
+          <p className="text-xs font-semibold text-[#7A7A7A] tracking-widest uppercase">Office of International Affairs</p>
         </div>
 
-        <Separator className="mb-10" />
+        <Separator className="mb-10 bg-[#DDDDDD]" />
 
         {/* Title */}
-        <div className="text-center mb-12">
-          <h1 className="font-display text-4xl text-foreground tracking-wide">
+        <div className="text-center mb-14">
+          <h1 className="font-display text-5xl font-extrabold uppercase tracking-wider">
             {isReceipt ? "납 부 영 수 증" : "납 부 고 지 서"}
           </h1>
-          <p className="text-sm text-muted-foreground mt-3">
+          <p className="text-sm font-medium text-[#7A7A7A] mt-3">
             {isReceipt ? "Payment Receipt" : "Payment Notice"}
           </p>
         </div>
 
         {/* Info table */}
         <div className="space-y-8">
-          <div className="border border-border">
-            <div className="divide-y divide-border">
+          <div className="border border-[#DDDDDD] rounded-sm overflow-hidden">
+            <div className="divide-y divide-[#DDDDDD]">
               {[
                 ["성명", doc.name],
                 ["국적", doc.nationality],
@@ -104,10 +104,10 @@ export default function PaymentDocument() {
                   : [["납부 기한", formatDate(doc.dueDate)]]),
               ].map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[140px_1fr]">
-                  <div className="px-4 py-3 bg-muted text-xs font-medium text-muted-foreground uppercase tracking-wider flex items-center">
+                  <div className="px-5 py-3 bg-[#DDDDDD] text-xs font-bold text-[#222222] uppercase tracking-wider flex items-center">
                     {label}
                   </div>
-                  <div className={`px-4 py-3 text-foreground ${label === "납부 금액" ? "font-semibold text-base" : ""}`}>
+                  <div className={`px-5 py-3 font-medium ${label === "납부 금액" ? "font-bold text-lg" : ""}`}>
                     {value}
                   </div>
                 </div>
@@ -117,45 +117,45 @@ export default function PaymentDocument() {
 
           {/* Bank info (for notice only) */}
           {!isReceipt && (
-            <div className="border border-border p-5 space-y-3">
-              <p className="label-section">납부 계좌 안내</p>
+            <div className="border border-[#DDDDDD] rounded-sm p-6 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#222222]">납부 계좌 안내</p>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">은행</p>
-                  <p className="text-foreground">{doc.bankName}</p>
+                  <p className="text-xs font-semibold text-[#7A7A7A] uppercase mb-1">은행</p>
+                  <p className="font-medium">{doc.bankName}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">계좌번호</p>
-                  <p className="text-foreground font-mono">{doc.accountNo}</p>
+                  <p className="text-xs font-semibold text-[#7A7A7A] uppercase mb-1">계좌번호</p>
+                  <p className="font-mono font-medium">{doc.accountNo}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">예금주</p>
-                  <p className="text-foreground">{doc.accountHolder}</p>
+                  <p className="text-xs font-semibold text-[#7A7A7A] uppercase mb-1">예금주</p>
+                  <p className="font-medium">{doc.accountHolder}</p>
                 </div>
               </div>
-              <p className="text-xs text-warning mt-2">
+              <p className="text-xs font-bold text-[#F23045] mt-2 uppercase">
                 납부 기한 내 미납 시 합격이 취소될 수 있습니다.
               </p>
             </div>
           )}
 
           {isReceipt && (
-            <p className="text-foreground leading-8 text-center">
+            <p className="font-medium leading-8 text-center">
               위 금액을 정히 영수하였음을 증명합니다.
             </p>
           )}
         </div>
 
         {/* Footer */}
-        <div className="mt-16 text-center space-y-2">
-          <p className="text-sm text-foreground">{formatDate(doc.issuedAt)}</p>
-          <p className="font-display text-xl text-foreground mt-4">CampusOne 국제교류처</p>
-          <div className="w-24 h-px bg-foreground mx-auto mt-2" />
+        <div className="mt-20 text-center space-y-2">
+          <p className="text-sm font-medium">{formatDate(doc.issuedAt)}</p>
+          <p className="font-display text-xl font-bold uppercase mt-4">CampusOne 국제교류처</p>
+          <div className="w-24 h-px bg-[#121212] mx-auto mt-2" />
         </div>
 
-        <Separator className="mt-10 mb-5" />
+        <Separator className="mt-12 mb-5 bg-[#DDDDDD]" />
 
-        <div className="flex justify-between text-xs text-muted-foreground">
+        <div className="flex justify-between text-xs font-medium text-[#7A7A7A]">
           <span>문서번호: {isReceipt ? doc.receiptNo : doc.docNo}</span>
           <span>발급일: {formatDate(doc.issuedAt)}</span>
         </div>

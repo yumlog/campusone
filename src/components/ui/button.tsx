@@ -5,29 +5,31 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-[15px] font-semibold transition-colors outline-none disabled:pointer-events-none disabled:opacity-40 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide transition-all duration-200 outline-none cursor-pointer disabled:pointer-events-none disabled:opacity-40 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border border-primary hover:bg-primary-hover active:bg-primary-active",
+          "bg-primary text-primary-foreground rounded-[200px] border-none hover:bg-primary-hover active:bg-primary-active",
         destructive:
-          "bg-destructive text-destructive-foreground border border-destructive hover:bg-destructive-hover active:bg-destructive-active",
+          "bg-destructive text-destructive-foreground rounded-[200px] border-none hover:bg-destructive-hover active:bg-destructive-active",
         outline:
-          "bg-transparent text-primary border border-input hover:bg-muted active:bg-border",
+          "bg-background text-foreground rounded-[200px] border border-foreground hover:bg-muted active:bg-accent",
         secondary:
-          "bg-transparent text-primary border border-input hover:bg-muted active:bg-border",
+          "bg-muted text-foreground rounded-[200px] border-none hover:bg-accent active:bg-border",
         ghost:
-          "bg-transparent text-primary border-none hover:bg-muted active:bg-border",
-        link: "text-primary underline-offset-4 hover:underline border-none bg-transparent",
+          "bg-transparent text-foreground border-none hover:text-lime active:text-lime",
+        link: "text-foreground underline-offset-4 hover:underline border-none bg-transparent",
       },
       size: {
-        sm: "h-8 px-4 py-2 text-[13px]",
-        default: "h-[42px] px-6 py-3",
-        lg: "h-12 px-9 py-4 text-[17px]",
-        icon: "size-[42px]",
-        "icon-sm": "size-8",
-        "icon-lg": "size-12",
+        sm: "h-10 px-5 text-sm",
+        default: "h-14 px-8 text-lg",
+        lg: "h-14 px-10 text-lg",
+        icon: "size-14 rounded-[200px]",
+        "icon-sm": "size-10 rounded-[200px]",
+        "icon-lg": "size-14 rounded-[200px]",
+        circle:
+          "size-[140px] rounded-full text-2xl shadow-halo hover:shadow-halo-hover",
       },
     },
     defaultVariants: {

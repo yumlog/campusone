@@ -5,10 +5,10 @@ function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center">
-          <Link to="/courses" className="flex flex-col leading-tight">
-            <span className="font-display text-xl text-foreground tracking-tight">CampusOne</span>
-            <span className="text-[10px] text-muted-foreground tracking-widest uppercase">입학포털</span>
+        <div className="max-w-330 mx-auto px-10 h-14 flex items-center">
+          <Link to="/courses" className="flex items-center gap-2">
+            <span className="font-display text-xl font-bold text-foreground uppercase tracking-tight">CampusOne</span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">입학포털</span>
           </Link>
         </div>
       </header>
@@ -94,20 +94,20 @@ export default function Register() {
 
   return (
     <AuthShell>
-    <div className="max-w-2xl mx-auto px-6 py-16">
+    <div className="max-w-2xl mx-auto px-10 py-20">
       <div className="mb-10">
-        <h1 className="font-display text-3xl text-foreground mb-2">회원가입</h1>
-        <p className="text-sm text-prose">CampusOne 입학포털 이용을 위한 계정을 만들어주세요.</p>
+        <h1 className="font-display text-4xl font-extrabold text-foreground uppercase tracking-tight mb-3">회원가입</h1>
+        <p className="text-sm font-medium text-prose">CampusOne 입학포털 이용을 위한 계정을 만들어주세요.</p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-10">
         {/* 계정 정보 */}
         <section>
-          <h2 className="label-section mb-5 pb-3 border-b border-border">
+          <h2 className="label-section mb-6 pb-4 border-b border-border">
             계정 정보
           </h2>
-          <div className="grid grid-cols-1 gap-5">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 gap-6">
+            <div className="space-y-2">
               <Label htmlFor="email">아이디(이메일) <span className="text-destructive">*</span></Label>
               <Input
                 id="email"
@@ -118,11 +118,11 @@ export default function Register() {
                 onChange={(e) => set("email", e.target.value)}
                 aria-invalid={!!errors.email}
               />
-              {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+              {errors.email && <p className="text-xs text-destructive font-medium">{errors.email}</p>}
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="password">비밀번호 <span className="text-destructive">*</span></Label>
                 <Input
                   id="password"
@@ -133,9 +133,9 @@ export default function Register() {
                   aria-invalid={!!errors.password}
                   autoComplete="new-password"
                 />
-                {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
+                {errors.password && <p className="text-xs text-destructive font-medium">{errors.password}</p>}
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="passwordConfirm">비밀번호 확인 <span className="text-destructive">*</span></Label>
                 <Input
                   id="passwordConfirm"
@@ -146,7 +146,7 @@ export default function Register() {
                   aria-invalid={!!errors.passwordConfirm}
                   autoComplete="new-password"
                 />
-                {errors.passwordConfirm && <p className="text-xs text-destructive">{errors.passwordConfirm}</p>}
+                {errors.passwordConfirm && <p className="text-xs text-destructive font-medium">{errors.passwordConfirm}</p>}
               </div>
             </div>
           </div>
@@ -154,12 +154,12 @@ export default function Register() {
 
         {/* 개인 정보 */}
         <section>
-          <h2 className="label-section mb-5 pb-3 border-b border-border">
+          <h2 className="label-section mb-6 pb-4 border-b border-border">
             개인 정보
           </h2>
-          <div className="grid grid-cols-1 gap-5">
+          <div className="grid grid-cols-1 gap-6">
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="name">이름 <span className="text-destructive">*</span></Label>
                 <Input
                   id="name"
@@ -169,9 +169,9 @@ export default function Register() {
                   onChange={(e) => set("name", e.target.value)}
                   aria-invalid={!!errors.name}
                 />
-                {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+                {errors.name && <p className="text-xs text-destructive font-medium">{errors.name}</p>}
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="birthDate">생년월일 <span className="text-destructive">*</span></Label>
                 <Input
                   id="birthDate"
@@ -180,12 +180,12 @@ export default function Register() {
                   onChange={(e) => set("birthDate", e.target.value)}
                   aria-invalid={!!errors.birthDate}
                 />
-                {errors.birthDate && <p className="text-xs text-destructive">{errors.birthDate}</p>}
+                {errors.birthDate && <p className="text-xs text-destructive font-medium">{errors.birthDate}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="passportNo">여권번호 <span className="text-destructive">*</span></Label>
                 <Input
                   id="passportNo"
@@ -195,9 +195,9 @@ export default function Register() {
                   onChange={(e) => set("passportNo", e.target.value.toUpperCase())}
                   aria-invalid={!!errors.passportNo}
                 />
-                {errors.passportNo && <p className="text-xs text-destructive">{errors.passportNo}</p>}
+                {errors.passportNo && <p className="text-xs text-destructive font-medium">{errors.passportNo}</p>}
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="nationality">국적 <span className="text-destructive">*</span></Label>
                 <Select value={form.nationality} onValueChange={(v) => set("nationality", v)}>
                   <SelectTrigger id="nationality" aria-invalid={!!errors.nationality}>
@@ -209,11 +209,11 @@ export default function Register() {
                     ))}
                   </SelectContent>
                 </Select>
-                {errors.nationality && <p className="text-xs text-destructive">{errors.nationality}</p>}
+                {errors.nationality && <p className="text-xs text-destructive font-medium">{errors.nationality}</p>}
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="contactEmail">연락처(이메일) <span className="text-destructive">*</span></Label>
               <Input
                 id="contactEmail"
@@ -223,18 +223,18 @@ export default function Register() {
                 onChange={(e) => set("contactEmail", e.target.value)}
                 aria-invalid={!!errors.contactEmail}
               />
-              {errors.contactEmail && <p className="text-xs text-destructive">{errors.contactEmail}</p>}
+              {errors.contactEmail && <p className="text-xs text-destructive font-medium">{errors.contactEmail}</p>}
             </div>
           </div>
         </section>
 
         {/* 약관 동의 */}
         <section>
-          <h2 className="label-section mb-5 pb-3 border-b border-border">
+          <h2 className="label-section mb-6 pb-4 border-b border-border">
             이용약관
           </h2>
-          <div className="border border-border p-4 max-h-40 overflow-y-auto text-xs text-prose leading-relaxed mb-4">
-            <p className="font-medium text-foreground mb-2">개인정보 수집·이용 동의</p>
+          <div className="rounded-sm border border-border bg-accent p-5 max-h-40 overflow-y-auto text-xs text-prose leading-relaxed mb-5">
+            <p className="font-bold text-foreground mb-2 uppercase">개인정보 수집·이용 동의</p>
             <p>
               CampusOne 입학포털은 입학 지원 처리를 위해 아래와 같이 개인정보를 수집·이용합니다.
               수집 항목: 이름, 생년월일, 국적, 여권번호, 이메일 주소. 수집 목적: 입학 지원 접수 및 합격 통보.
@@ -249,10 +249,10 @@ export default function Register() {
               aria-invalid={!!errors.agreeTerms}
             />
             <div>
-              <label htmlFor="agreeTerms" className="text-sm cursor-pointer">
+              <label htmlFor="agreeTerms" className="text-sm font-medium cursor-pointer">
                 개인정보 수집·이용에 동의합니다. <span className="text-destructive">*</span>
               </label>
-              {errors.agreeTerms && <p className="text-xs text-destructive mt-1">{errors.agreeTerms}</p>}
+              {errors.agreeTerms && <p className="text-xs text-destructive font-medium mt-1">{errors.agreeTerms}</p>}
             </div>
           </div>
         </section>

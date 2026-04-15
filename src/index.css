@@ -2,6 +2,136 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Paperlogy (Display / Heading) ──────────────────────────────────────── */
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Paperlogy';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+}
+
+/* ── Pretendard (Body / UI) ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Thin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-ExtraLight.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-ExtraBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/pretendard/Pretendard-Black.woff2') format('woff2');
+}
+
 @theme inline {
   /* ── shadcn/ui core tokens ───────────────────────────────────────────── */
   --color-background: var(--background);
@@ -23,116 +153,123 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 
-  /* ── CampusOne extended color tokens ────────────────────────────── */
-  /* Text hierarchy */
-  --color-prose: var(--prose);               /* #57534E — secondary text */
+  /* ── JINRO border radius scale ──────────────────────────────────────── */
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-xl: 40px;
 
-  /* Primary interaction states */
-  --color-primary-hover: var(--primary-hover);   /* #57534E */
-  --color-primary-active: var(--primary-active); /* #44403C */
+  /* ── JINRO extended color tokens ─────────────────────────────────── */
+  --color-prose: var(--prose);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-active: var(--destructive-active);
 
-  /* Destructive interaction states */
-  --color-destructive-hover: var(--destructive-hover);   /* #B91C1C */
-  --color-destructive-active: var(--destructive-active); /* #991B1B */
+  /* Accent: Acid Lime */
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+
+  /* Accent: Coral Red */
+  --color-coral: var(--coral);
+
+  /* Accent: Hot Pink */
+  --color-hotpink: var(--hotpink);
+
+  /* Accent: Sky Blue */
+  --color-skyblue: var(--skyblue);
 
   /* Semantic: Success */
-  --color-success: var(--success);               /* #65A30D */
-  --color-success-muted: var(--success-muted);   /* #F0FDF4 */
-  --color-success-border: var(--success-border); /* #BBF7D0 */
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-success-border: var(--success-border);
 
   /* Semantic: Warning */
-  --color-warning: var(--warning);               /* #CA8A04 */
-  --color-warning-muted: var(--warning-muted);   /* #FEFCE8 */
-  --color-warning-border: var(--warning-border); /* #FEF08A */
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-border: var(--warning-border);
 
-  /* Semantic: Error (soft, for backgrounds/borders — text uses --destructive) */
-  --color-error-muted: var(--error-muted);       /* #FEF2F2 */
-  --color-error-border: var(--error-border);     /* #FECACA */
+  /* Semantic: Error */
+  --color-error-muted: var(--error-muted);
+  --color-error-border: var(--error-border);
 
   /* Semantic: Info */
-  --color-info: var(--info);                     /* #0284C7 */
-  --color-info-muted: var(--info-muted);         /* #F0F9FF */
-  --color-info-border: var(--info-border);       /* #BAE6FD */
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-info-border: var(--info-border);
 
-  /* ── CampusOne — completely flat, no shadows ────────────────────── */
+  /* ── JINRO shadow scale ─────────────────────────────────────────────── */
   --shadow-xs: none;
   --shadow-sm: none;
   --shadow: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
-  --shadow-2xl: none;
+  --shadow-md: 0px 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0px 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0px 24px 80px rgba(0, 0, 0, 0.6);
+  --shadow-2xl: 0px 24px 80px rgba(0, 0, 0, 0.6);
+  --shadow-halo: rgba(0, 0, 0, 0.15) 0px 0px 0px 16px;
+  --shadow-halo-hover: rgba(0, 0, 0, 0.25) 0px 0px 0px 20px;
 
   /* ── Font stacks ─────────────────────────────────────────────────────── */
-  /* font-display → Song Myung (display / headings serif) */
-  --font-display: 'Song Myung', Georgia, 'Times New Roman', serif;
-  /* font-serif → same as display (alias) */
-  --font-serif: 'Song Myung', Georgia, 'Times New Roman', serif;
-  /* font-sans → Pretendard (UI / body) */
-  --font-sans: Pretendard, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  /* font-heading → Pretendard semibold (functional headings, structural titles)
-     Use this when you need weight contrast. Song Myung has only Regular (400),
-     so font-display cannot go bold — use font-heading for weighted headings instead. */
-  --font-heading: Pretendard, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  /* font-mono → Source Code Pro (code) */
-  --font-mono: 'Source Code Pro', 'Fira Code', Consolas, monospace;
+  --font-display: 'Paperlogy', Arial, Helvetica, sans-serif;
+  --font-sans: 'Pretendard', Arial, Helvetica, sans-serif;
+  --font-heading: 'Paperlogy', Arial, Helvetica, sans-serif;
+  --font-mono: 'Courier New', monospace;
 }
 
 :root {
-  /* ── Brand ───────────────────────────────────────────────────────────── */
-  --primary: #78716C;
-  --primary-foreground: #FAFAF9;
-  --primary-hover: #57534E;
-  --primary-active: #44403C;
-  --secondary: #F5F5F4;
-  --secondary-foreground: #78716C;
+  /* ── JINRO Brand ─────────────────────────────────────────────────────── */
+  --primary: #FFFFFF;
+  --primary-foreground: #121212;
+  --primary-hover: #DDDDDD;
+  --primary-active: #C2C2C2;
+  --secondary: #222222;
+  --secondary-foreground: #FFFFFF;
 
-  /* ── Surfaces ────────────────────────────────────────────────────────── */
-  --background: #FAFAF9;
-  --foreground: #1C1917;
-  --card: #FAFAF9;
-  --card-foreground: #1C1917;
-  --popover: #FAFAF9;
-  --popover-foreground: #1C1917;
+  /* ── Surfaces — dark-first ───────────────────────────────────────────── */
+  --background: #121212;
+  --foreground: #FFFFFF;
+  --card: #121212;
+  --card-foreground: #FFFFFF;
+  --popover: #2C2C2C;
+  --popover-foreground: #FFFFFF;
 
   /* ── Muted / Accent ──────────────────────────────────────────────────── */
-  --muted: #F5F5F4;
-  --muted-foreground: #A8A29E;
-  --accent: #EFEDEB;
-  --accent-foreground: #1C1917;
+  --muted: #222222;
+  --muted-foreground: #7A7A7A;
+  --accent: #2C2C2C;
+  --accent-foreground: #FFFFFF;
 
   /* ── Semantic ────────────────────────────────────────────────────────── */
-  --destructive: #DC2626;
-  --destructive-foreground: #FAFAF9;
-  --destructive-hover: #B91C1C;
-  --destructive-active: #991B1B;
+  --destructive: #F23045;
+  --destructive-foreground: #FFFFFF;
+  --destructive-hover: #D42A3D;
+  --destructive-active: #B82535;
 
   /* ── Borders & ring ──────────────────────────────────────────────────── */
-  --border: #E7E5E4;
-  --input: #D6D3D1;
-  --ring: #78716C;
+  --border: #2C2C2C;
+  --input: #7A7A7A;
+  --ring: #FFFFFF;
 
-  /* ── Geometry ────────────────────────────────────────────────────────── */
-  --radius: 0px;
+  /* ── JINRO extended ──────────────────────────────────────────────── */
+  --prose: #C2C2C2;
+  --lime: #99ED47;
+  --lime-foreground: #121212;
+  --coral: #FF6A6F;
+  --hotpink: #E01770;
+  --skyblue: #28ADE3;
 
-  /* ── CampusOne extended ──────────────────────────────────────────── */
-  --prose: #57534E;           /* Text Secondary — bylines, metadata, captions */
-  --success: #65A30D;
-  --success-muted: #F0FDF4;
-  --success-border: #BBF7D0;
-  --warning: #CA8A04;
-  --warning-muted: #FEFCE8;
-  --warning-border: #FEF08A;
-  --error-muted: #FEF2F2;
-  --error-border: #FECACA;
-  --info: #0284C7;
-  --info-muted: #F0F9FF;
-  --info-border: #BAE6FD;
+  --success: #12DF49;
+  --success-muted: rgba(18, 223, 73, 0.12);
+  --success-border: rgba(18, 223, 73, 0.3);
+  --warning: #FFD935;
+  --warning-muted: rgba(255, 217, 53, 0.12);
+  --warning-border: rgba(255, 217, 53, 0.3);
+  --error-muted: rgba(242, 48, 69, 0.12);
+  --error-border: rgba(242, 48, 69, 0.3);
+  --info: #28ADE3;
+  --info-muted: rgba(40, 173, 227, 0.12);
+  --info-border: rgba(40, 173, 227, 0.3);
 }
 
 @layer base {
@@ -141,29 +278,36 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
   }
 }
 
-/* ── CampusOne utilities ─────────────────────────────────────────────── */
+/* ── JINRO utilities ────────────────────────────────────────────────── */
 @layer utilities {
-  /* Section label: metadata headers above groups of form fields or detail rows */
+  /* Section label: metadata headers — uppercase, 14px, semibold */
   .label-section {
-    @apply text-[13px] font-medium text-muted-foreground uppercase tracking-wider;
+    @apply text-sm font-semibold text-prose uppercase tracking-wider;
+    letter-spacing: 0.2px;
   }
 
-  /* Eyebrow label: breadcrumb-style page category or field key (smaller than label-section) */
+  /* Eyebrow label */
   .label-eyebrow {
-    @apply text-xs text-muted-foreground uppercase tracking-wider;
+    @apply text-sm font-semibold text-prose uppercase tracking-wider;
+    letter-spacing: 0.2px;
   }
 
-  /* Functional heading: Pretendard semibold for structural / UI headings.
-     Use when bold weight is visually required. Do NOT apply font-semibold to
-     font-display elements — Song Myung has only Regular (400). */
+  /* Functional heading: Paperlogy 800 for structural headings */
   .font-heading {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 800;
+  }
+
+  /* JINRO uppercase treatment for headings and buttons */
+  .jinro-uppercase {
+    @apply uppercase;
+    letter-spacing: 0.5px;
   }
 }
 
@@ -182,12 +326,10 @@
       background: #fff;
     }
 
-    /* Remove interactive chrome */
     header, footer, nav, .print\:hidden {
       display: none !important;
     }
 
-    /* Flatten borders to solid black for print legibility */
     [class*="border"] {
       border-color: #999 !important;
     }
@@ -199,7 +341,7 @@
   }
 }
 
-/* CampusOne focus ring: white offset + primary outer */
+/* JINRO focus ring: white glow on dark */
 [data-slot]:focus-visible,
 input:focus-visible,
 textarea:focus-visible,

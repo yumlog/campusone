@@ -5,12 +5,12 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden px-2.5 py-0.5 text-xs font-medium whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-3 py-1 text-xs font-bold uppercase tracking-wide whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground",
+          "bg-lime text-lime-foreground",
         secondary:
           "bg-accent text-prose",
         destructive:
@@ -19,15 +19,14 @@ const badgeVariants = cva(
           "bg-transparent text-foreground ring-1 ring-inset ring-input",
         ghost:
           "bg-transparent text-prose",
-        /* Status chips — uppercase, 11px */
         success:
-          "bg-success-muted text-success text-[11px] font-semibold uppercase tracking-wide",
+          "bg-success-muted text-success font-bold",
         warning:
-          "bg-warning-muted text-warning text-[11px] font-semibold uppercase tracking-wide",
+          "bg-warning-muted text-warning font-bold",
         error:
-          "bg-error-muted text-destructive text-[11px] font-semibold uppercase tracking-wide",
+          "bg-error-muted text-destructive font-bold",
         info:
-          "bg-info-muted text-info text-[11px] font-semibold uppercase tracking-wide",
+          "bg-info-muted text-info font-bold",
       },
     },
     defaultVariants: {
